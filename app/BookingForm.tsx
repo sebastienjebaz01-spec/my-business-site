@@ -22,12 +22,11 @@ export default function BookingForm() {
 
     setSending(true);
     setMessage("");
-    const { error } = await supabase.from("bookings").insert({
-      name: String(data.get("name")).trim(),
-      phone: String(data.get("phone")).trim(),
-      visit_date: data.get("visit_date"),
-    });
-    setSending(false);
+        const error = await fetch("/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(data)),
+    }).then((res) => (res.ok ? null : res.status), (err) => err);
 
     if (error) {
       console.error(error);
