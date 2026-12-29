@@ -47,7 +47,7 @@ export default function BookingForm() {
         <input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" className={field} />
       </label>
       <label className="block">Visit date
-        <input name="visit_date" type="date" required min={new Date().toLocaleDateString("en-CA")} className={field} />
+               <input name="visit_date" type="date" required ref={(el) => { if (el) el.min = new Date().toLocaleDateString("en-CA"); }} className={field} />
       </label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" />
       <button disabled={sending} className="rounded-md bg-teal-900 px-6 py-3 font-semibold text-white disabled:opacity-50">
