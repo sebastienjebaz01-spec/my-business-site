@@ -1,3 +1,5 @@
+import BookingForm from "./BookingForm";
+
 const clinic = {
   name: "Clinique",
   phone: "+91 00000 00000",
@@ -60,6 +62,7 @@ export default function Home() {
           <a href={`tel:${clinic.phone.replace(/ /g, "")}`} className="mt-2 inline-block text-lg font-semibold text-teal-700 underline">
             Call {clinic.phone}
           </a>
+          <BookingForm />
         </section>
       </div>
     </main>
