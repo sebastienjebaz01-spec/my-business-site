@@ -1,12 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { createClient } from "@supabase/supabase-js";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
-);
 
 const field = "mt-1 block w-full rounded-md border border-slate-300 p-3";
 
@@ -22,11 +16,12 @@ export default function BookingForm() {
 
     setSending(true);
     setMessage("");
-        const error = await fetch("/api/bookings", {
+    const error = await fetch("/api/bookings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(Object.fromEntries(data)),
     }).then((res) => (res.ok ? null : res.status), (err) => err);
+    setSending(false);
 
     if (error) {
       console.error(error);
@@ -46,10 +41,10 @@ export default function BookingForm() {
         <input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" className={field} />
       </label>
       <label className="block">Visit date
-               <input name="visit_date" type="date" required ref={(el) => { if (el) el.min = new Date().toLocaleDateString("en-CA"); }} className={field} />
+        <input name="visit_date" type="date" required ref={(el) => { if (el) el.min = new Date().toLocaleDateString("en-CA"); }} className={field} />
       </label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" />
-            <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-600">
         We use your name, phone number and visit date only to arrange your appointment. Call us to have them deleted.
       </p>
       <button disabled={sending} className="rounded-md bg-teal-900 px-6 py-3 font-semibold text-white disabled:opacity-50">
@@ -59,4 +54,3 @@ export default function BookingForm() {
     </form>
   );
 }
-
