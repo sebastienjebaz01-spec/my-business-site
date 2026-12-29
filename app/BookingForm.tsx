@@ -50,6 +50,9 @@ export default function BookingForm() {
                <input name="visit_date" type="date" required ref={(el) => { if (el) el.min = new Date().toLocaleDateString("en-CA"); }} className={field} />
       </label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" />
+            <p className="text-sm text-slate-600">
+        We use your name, phone number and visit date only to arrange your appointment. Call us to have them deleted.
+      </p>
       <button disabled={sending} className="rounded-md bg-teal-900 px-6 py-3 font-semibold text-white disabled:opacity-50">
         {sending ? "Sending..." : "Request booking"}
       </button>
@@ -57,3 +60,4 @@ export default function BookingForm() {
     </form>
   );
 }
+
